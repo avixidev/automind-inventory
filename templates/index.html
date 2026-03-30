@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMind Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="container">
+        <header class="hero">
+            <p class="hero-badge">AI-Powered Automotive Inventory</p>
+            <h1>AutoMind Inventory</h1>
+            <p class="hero-subtitle">
+                Smart car parts inventory management with AI search assistance
+                and damage-based repair recommendations.
+            </p>
+        </header>
+
+        <section class="card-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>AI Parts Search</h2>
+                    <p>Find parts using natural language.</p>
+                </div>
+
+                <input type="text" id="searchInput" placeholder="Example: front bumper Lexus IS350 2021">
+                <button onclick="searchParts()">Search Parts</button>
+
+                <div id="searchResults" class="results-box">
+                    Search results will appear here.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recommended Parts by Damage</h2>
+                    <p>Get suggested parts based on vehicle and damage type.</p>
+                </div>
+
+                <input type="text" id="carInput" placeholder="Example: Lexus IS350 2021">
+
+                <select id="damageType">
+                    <option value="">Select damage type</option>
+                    <option value="Front End">Front End</option>
+                    <option value="Rear End">Rear End</option>
+                    <option value="Side Damage">Side Damage</option>
+                    <option value="Hail">Hail</option>
+                    <option value="Mechanical">Mechanical</option>
+                </select>
+
+                <button onclick="getRecommendations()">Get AI Recommendations</button>
+
+                <div id="recommendResults" class="results-box">
+                    Recommendations will appear here.
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom: 28px;">
+            <div class="card-header">
+                <h2>OpenAI Search Assistant</h2>
+                <p>Search inventory using natural language.</p>
+            </div>
+
+            <form id="aiSearchForm" class="search-form">
+                <input type="text" id="aiSearchInput" placeholder="Example: need front end parts for BMW M3 2021">
+                <button id="aiSearchButton" type="submit">Run AI Search</button>
+            </form>
+
+            <div id="aiSearchResults" class="results-box" aria-live="polite">
+                AI search results will appear here.
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom: 28px;">
+            <div class="card-header">
+                <h2>Add New Part</h2>
+                <p>Add a new inventory item for any vehicle.</p>
+            </div>
+
+            <input type="text" id="partName" placeholder="Part name (e.g. Front Bumper)">
+            <input type="text" id="partCategory" placeholder="Category (e.g. Body)">
+            <input type="text" id="partBrand" placeholder="Brand (e.g. BMW)">
+            <input type="text" id="partModel" placeholder="Model (e.g. M4)">
+            <input type="number" id="partYear" placeholder="Year (e.g. 2022)">
+            <input type="number" id="partPrice" placeholder="Price (e.g. 850)">
+            <input type="number" id="partStock" placeholder="Stock quantity (e.g. 3)">
+
+            <button id="partSubmitButton" onclick="handlePartSubmit()">Add Part</button>
+
+            <div id="addPartResult" class="results-box">
+                New part form is ready.
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom: 28px;">
+            <div class="card-header">
+                <h2>Inventory</h2>
+                <p>View all parts currently stored in the database.</p>
+            </div>
+
+            <button onclick="loadAllParts()">Load Inventory</button>
+
+            <div id="allPartsResults" class="results-box">
+                Click "Load Inventory" to view all parts.
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Smart Search</h3>
+                <p>Search parts using plain English requests.</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inventory Ready</h3>
+                <p>Track stock, suppliers, and compatibility.</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Damage AI Logic</h3>
+                <p>Get likely parts based on damage patterns.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
